@@ -1,0 +1,50 @@
+openapi: 3.0.1
+info:
+  title: PDF Search Assistant API
+  description: |
+    AI-powered document search assistant.
+
+    Features:
+    - Search across multiple PDF documents
+    - Semantic search using embeddings
+    - Context-aware answers using local LLM (Ollama)
+    - ChromaDB vector storage
+  version: "1.0.0"
+paths:
+  /ask:
+    post:
+      summary: Ask question from PDFs
+      description: Search PDF documents and return AI-generated answer
+      tags:
+        - Document Search
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/QuestionRequest"
+      responses:
+        "200":
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnswerResponse"
+components:
+  schemas:
+    QuestionRequest:
+      type: object
+      properties:
+        question:
+          type: string
+          example: Explain loan EMI calculation
+      required:
+        - question
+    AnswerResponse:
+      type: object
+      properties:
+        answer:
+          type: string
+          example: EMI is calculated using principal, interest rate and loan tenure.
+      required:
+        - answer

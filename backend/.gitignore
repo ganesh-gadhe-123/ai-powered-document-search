@@ -1,0 +1,17 @@
+venv
+__pycache__/
+*.pyc
+instance/
+.env
+.DS_Store
+*.sqlite3
+data/embeddings/
+logs/
+coverage/
+*.log
+.idea/
+.vscode/
+*.egg-info/
+dist/
+build/
+.ipynb_checkpoints/
